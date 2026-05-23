@@ -1,0 +1,1259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE KOHLI CODE v4.5 - THE CHAMPION MULTIVERSE 👑🏏</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Premium Sports & Elegant Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght=300;400;600;700;900&family=Syncopate:wght=700&family=Teko:wght=400;700&family=Playfair+Display:ital,wght=1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at center, #1e0505 0%, #030306 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .header-font {
+            font-family: 'Syncopate', sans-serif;
+            letter-spacing: 0.18em;
+        }
+
+        .impact-font {
+            font-family: 'Teko', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        .serif-italics {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        .signature-font {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* Premium Glassmorphic Layouts */
+        .glass-panel {
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .active-tab-glow {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+            border-color: #fca5a5;
+        }
+
+        /* Neon Highlights */
+        .neon-gold {
+            text-shadow: 0 0 10px rgba(234, 179, 8, 0.8), 0 0 25px rgba(234, 179, 8, 0.4);
+        }
+
+        .neon-red {
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.8), 0 0 25px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Screen Shake */
+        @keyframes customShake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            10% { transform: translate(-5px, -5px) rotate(-0.5deg); }
+            20% { transform: translate(5px, 4px) rotate(0.5deg); }
+            30% { transform: translate(-4px, 5px) rotate(-0.5deg); }
+            40% { transform: translate(4px, -4px) rotate(0.5deg); }
+            50% { transform: translate(-5px, 4px) rotate(-0.5deg); }
+        }
+        .vibe-shake {
+            animation: customShake 0.38s ease-in-out;
+        }
+
+        /* Music Visualizer Bars */
+        .bar {
+            width: 3px;
+            height: 5px;
+            background-color: #ef4444;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+
+        .playing .bar {
+            animation: bounce 0.8s ease infinite alternate;
+        }
+        .playing .bar:nth-child(2) { animation-delay: 0.2s; }
+        .playing .bar:nth-child(3) { animation-delay: 0.4s; }
+        .playing .bar:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes bounce {
+            100% { height: 20px; background-color: #fbbf24; }
+        }
+
+        /* Scrollbar customizing */
+        .custom-scroll::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #ef4444;
+            border-radius: 10px;
+        }
+
+        /* Print Media Style sheet */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            body > *:not(#print-area-wrapper) {
+                display: none !important;
+            }
+            #print-area-wrapper {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100% !important;
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: 2px solid #000000 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 40px !important;
+            }
+            #cert-serial-num, #user-cert-name, #cert-score-fraction, #cert-grade-badge {
+                color: #000000 !important;
+                text-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="py-6 px-4 md:px-8 flex flex-col items-center">
+
+    <!-- ========================================================================= -->
+    <!-- 🎵 BACKGROUND MUSIC PLAYER -->
+    <!-- ========================================================================= -->
+    <audio id="rcbAnthem" loop></audio>
+
+    <!-- TOP CONTROL STATUS BAR WITH MAIN MULTIVERSE NAVIGATION -->
+    <div class="w-full max-w-5xl flex flex-col md:flex-row justify-between items-center gap-4 border-b border-zinc-900 pb-4 mb-6 no-print">
+        <div class="flex items-center justify-between w-full md:w-auto gap-4">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">⚡</span>
+                <div>
+                    <span class="text-[10px] text-zinc-500 font-bold uppercase tracking-[0.2em] block">DEVELOPER: SOHOM GIRI</span>
+                    <span class="animate-pulse text-red-500 text-[10px] font-bold">🔴 MULTIVERSE CONSOLE ONLINE</span>
+                </div>
+            </div>
+
+            <!-- RCB ANTHEM CONTROLLER WITH DYNAMIC VISUALIZER -->
+            <button onclick="toggleRCBTheme()" id="btn-anthem-switch" class="glass-panel border border-zinc-800 hover:border-red-500/50 px-4 py-2 rounded-xl flex items-center gap-3 hover:scale-105 active:scale-95 transition-all">
+                <div class="flex items-end gap-0.5 h-5 w-6" id="visualizer-box">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+                <span class="text-[10px] font-black uppercase tracking-wider text-red-500" id="anthem-btn-text">Anthem: OFF</span>
+            </button>
+        </div>
+        
+        <!-- MAIN PAGE SWAP SYSTEM -->
+        <div class="flex gap-2 bg-zinc-950 p-1 rounded-2xl border border-zinc-800">
+            <button onclick="switchPage('home')" id="page-home" class="px-5 py-2 text-xs font-black uppercase tracking-wider rounded-xl transition-all active-tab-glow text-white">🗄️ Archive Deck</button>
+            <button onclick="switchPage('quiz')" id="page-quiz" class="px-5 py-2 text-xs font-black uppercase tracking-wider rounded-xl transition-all text-zinc-400 hover:text-white">🏆 King's Quiz</button>
+            <button onclick="switchPage('games')" id="page-games" class="px-5 py-2 text-xs font-black uppercase tracking-wider rounded-xl transition-all text-zinc-400 hover:text-white">🎮 Gaming Hub</button>
+        </div>
+    </div>
+
+    <!-- MAIN WORLD-CLASS HERO TITLE -->
+    <header class="w-full max-w-5xl text-center mb-8 relative no-print">
+        <p class="text-xs md:text-sm tracking-[0.4em] text-red-500 font-extrabold uppercase">THE ULTIMATE DYNAMIC EXPERIENCE</p>
+        <h1 class="header-font text-3xl md:text-6xl text-yellow-500 font-extrabold mt-2 neon-gold uppercase">THE KOHLI CODE</h1>
+        <p class="serif-italics text-base md:text-lg text-zinc-400 mt-2" id="header-subtitle">"True passion is the fuel that breaks all boundaries."</p>
+    </header>
+
+    <!-- ========================================================================= -->
+    <!-- 🗄️ PAGE 1: STATS ARCHIVE DECK (MAIN HOME) -->
+    <!-- ========================================================================= -->
+    <div id="view-home" class="w-full max-w-5xl flex flex-col gap-8 no-print">
+        
+        <!-- Stadium display banner -->
+        <section id="heroCard" class="w-full h-64 md:h-96 rounded-[35px] overflow-hidden relative border border-zinc-800 shadow-2xl flex items-end p-6 md:p-10 transition-all duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-zinc-950/70 to-transparent z-10"></div>
+            <!-- Stadium background with error safety handler -->
+            <img id="stadium-backdrop" src="" onerror="this.src='https://images.unsplash.com/photo-1540747737956-378724044453?auto=format&fit=crop&q=80&w=1200'" alt="Virat Kohli Arena" class="absolute inset-0 w-full h-full object-cover opacity-35 transition-all duration-700">
+
+            <div class="relative z-20 flex flex-col md:flex-row justify-between items-start md:items-end w-full gap-4">
+                <div>
+                    <span class="bg-red-600 text-white text-[9px] font-black tracking-widest px-3 py-1 rounded-full uppercase mb-2 inline-block">The Champion Era</span>
+                    <h2 class="header-font text-2xl md:text-4xl text-white font-extrabold" id="hero-milestone-title">THE ACTIVE GOAT 🐐</h2>
+                    <p class="text-xs text-zinc-400 mt-1 max-w-md leading-relaxed" id="hero-milestone-desc">Exploring every historical achievement, match-winning aggregate, and dynamic records of King Kohli.</p>
+                </div>
+                <div class="flex gap-8 border-l border-zinc-800 pl-6">
+                    <div class="text-center">
+                        <p class="impact-font text-5xl md:text-7xl text-yellow-500 neon-gold leading-none" id="primary-hero-stat">80</p>
+                        <p class="text-[8px] text-zinc-400 font-bold uppercase tracking-widest mt-1">Int. Hundreds</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="impact-font text-5xl md:text-7xl text-red-500 neon-red leading-none" id="secondary-hero-stat">27,110+</p>
+                        <p class="text-[8px] text-zinc-400 font-bold uppercase tracking-widest mt-1">Total Runs Scored</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats deck -->
+        <section class="glass-panel p-6 md:p-8 rounded-[35px] flex flex-col gap-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-900 pb-4">
+                <div>
+                    <h3 class="header-font text-lg text-yellow-500 font-black tracking-widest uppercase">THE CAREER DECK (UPDATED 2026)</h3>
+                    <p class="text-[10px] text-zinc-500 font-semibold uppercase mt-0.5">Explore full format statistics</p>
+                </div>
+                <div class="flex flex-wrap gap-1 bg-zinc-950 p-1 rounded-2xl border border-zinc-800">
+                    <button onclick="loadFormatStats('ipl')" id="tab-ipl" class="px-4 py-2 text-[10px] md:text-xs font-black uppercase tracking-wider rounded-xl transition-all active-tab-glow text-white">IPL (RCB)</button>
+                    <button onclick="loadFormatStats('odi')" id="tab-odi" class="px-4 py-2 text-[10px] md:text-xs font-black uppercase tracking-wider rounded-xl transition-all text-zinc-400 hover:text-white">ODI Arena</button>
+                    <button onclick="loadFormatStats('test')" id="tab-test" class="px-4 py-2 text-[10px] md:text-xs font-black uppercase tracking-wider rounded-xl transition-all text-zinc-400 hover:text-white">Test Red-Ball</button>
+                    <button onclick="loadFormatStats('t20')" id="tab-t20" class="px-4 py-2 text-[10px] md:text-xs font-black uppercase tracking-wider rounded-xl transition-all text-zinc-400 hover:text-white">T20I Record</button>
+                </div>
+            </div>
+            <div id="stats-grid" class="grid grid-cols-2 md:grid-cols-5 gap-4"></div>
+        </section>
+
+        <!-- Century Road -->
+        <section class="glass-panel p-6 md:p-8 rounded-[35px] flex flex-col gap-4">
+            <div class="flex justify-between items-center border-b border-zinc-900 pb-3">
+                <div>
+                    <h3 class="header-font text-lg text-red-500 font-black tracking-widest uppercase">THE CENTURY ROAD</h3>
+                    <p class="text-[10px] text-zinc-500 font-semibold uppercase mt-0.5">Select a milestone year to update stadium view</p>
+                </div>
+                <span class="text-xs text-zinc-400 font-bold flex items-center gap-1">Swipe Map ➔</span>
+            </div>
+            <div class="flex gap-4 overflow-x-auto pb-4 custom-scroll" id="century-timeline-box"></div>
+        </section>
+
+        <!-- Glory Accolades Shelf -->
+        <section class="glass-panel p-6 md:p-8 rounded-[35px] flex flex-col gap-6">
+            <div>
+                <h3 class="header-font text-lg text-yellow-500 font-black tracking-widest uppercase text-center">🏆 THE GLORY AND HONOR SHELF 🏆</h3>
+                <p class="text-[10px] text-zinc-500 font-semibold uppercase text-center mt-1">Touch accolades to read dynamic history</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-4">
+                <div onclick="showGloryInfo('wc')" class="bg-zinc-950/60 border border-zinc-900 hover:border-yellow-500/40 p-4 rounded-2xl flex flex-col items-center text-center cursor-pointer hover:scale-105 transition-all">
+                    <span class="text-3xl">🥇</span>
+                    <span class="text-[9px] text-yellow-500 font-black uppercase tracking-wider mt-2">World Cup</span>
+                    <span class="impact-font text-lg text-white">2011 CHAMPION</span>
+                </div>
+                <div onclick="showGloryInfo('ct')" class="bg-zinc-950/60 border border-zinc-900 hover:border-yellow-500/40 p-4 rounded-2xl flex flex-col items-center text-center cursor-pointer hover:scale-105 transition-all">
+                    <span class="text-3xl">🏆</span>
+                    <span class="text-[9px] text-yellow-500 font-black uppercase tracking-wider mt-2">Champions Trophy</span>
+                    <span class="impact-font text-lg text-white">2013 CHAMPION</span>
+                </div>
+                <div onclick="showGloryInfo('t20wc')" class="bg-zinc-950/60 border border-zinc-900 hover:border-yellow-500/40 p-4 rounded-2xl flex flex-col items-center text-center cursor-pointer hover:scale-105 transition-all">
+                    <span class="text-3xl">💍</span>
+                    <span class="text-[9px] text-yellow-500 font-black uppercase tracking-wider mt-2">T20 World Cup</span>
+                    <span class="impact-font text-lg text-white">2024 CHAMPION</span>
+                </div>
+                <div onclick="showGloryInfo('orange')" class="bg-zinc-950/60 border border-zinc-900 hover:border-yellow-500/40 p-4 rounded-2xl flex flex-col items-center text-center cursor-pointer hover:scale-105 transition-all">
+                    <span class="text-3xl">🟠</span>
+                    <span class="text-[9px] text-yellow-500 font-black uppercase tracking-wider mt-2">IPL Orange Cap</span>
+                    <span class="impact-font text-lg text-white">2 SEASONS (973*)</span>
+                </div>
+                <div onclick="showGloryInfo('dec')" class="bg-zinc-950/60 border border-zinc-900 hover:border-yellow-500/40 p-4 rounded-2xl flex flex-col items-center text-center cursor-pointer hover:scale-105 transition-all">
+                    <span class="text-3xl">🐐</span>
+                    <span class="text-[9px] text-yellow-500 font-black uppercase tracking-wider mt-2">ICC Best Player</span>
+                    <span class="impact-font text-lg text-white">OF DECADE</span>
+                </div>
+                <div onclick="showGloryInfo('padma')" class="bg-zinc-950/60 border border-zinc-900 hover:border-yellow-500/40 p-4 rounded-2xl flex flex-col items-center text-center cursor-pointer hover:scale-105 transition-all">
+                    <span class="text-3xl">🎖️</span>
+                    <span class="text-[9px] text-yellow-500 font-black uppercase tracking-wider mt-2">State Awards</span>
+                    <span class="impact-font text-lg text-white">PADMA SHRI</span>
+                </div>
+            </div>
+            <div id="glory-explanation-box" class="w-full bg-zinc-900/30 border border-dashed border-yellow-500/20 rounded-2xl p-5 flex flex-col items-center text-center hidden transition-all duration-300">
+                <h4 id="glory-explain-title" class="sports-header text-sm text-yellow-400 font-bold uppercase">Accolade Title</h4>
+                <p id="glory-explain-desc" class="text-xs text-zinc-400 leading-relaxed mt-2 max-w-xl">Description</p>
+            </div>
+        </section>
+
+        <!-- Celebrations & Chinnaswamy Chat boards -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="glass-panel p-6 rounded-[35px] flex flex-col gap-4">
+                <h3 class="header-font text-sm md:text-base text-red-500 font-black tracking-widest uppercase">THE CELEBRATION WAVE</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="triggerCelebration('roar')" class="bg-gradient-to-b from-red-600/20 to-red-950/40 border border-red-500/40 p-4 rounded-2xl flex flex-col items-center hover:scale-105 active:scale-95 transition-transform"><span class="text-2xl">🦁</span><span class="impact-font text-base text-white mt-1">The Roar</span></button>
+                    <button onclick="triggerCelebration('silent')" class="bg-zinc-900/40 border border-zinc-800 p-4 rounded-2xl flex flex-col items-center hover:scale-105 active:scale-95 transition-transform"><span class="text-2xl">🤫</span><span class="impact-font text-base text-white mt-1">Silent Finger</span></button>
+                    <button onclick="triggerCelebration('crest')" class="bg-zinc-900/40 border border-zinc-800 p-4 rounded-2xl flex flex-col items-center hover:scale-105 active:scale-95 transition-transform"><span class="text-2xl">🛡️</span><span class="impact-font text-base text-white mt-1">Crest Touch</span></button>
+                    <button onclick="triggerCelebration('kiss')" class="bg-gradient-to-b from-red-600/20 to-red-950/40 border border-red-500/40 p-4 rounded-2xl flex flex-col items-center hover:scale-105 active:scale-95 transition-transform"><span class="text-2xl">💋</span><span class="impact-font text-base text-white mt-1">Flying Kiss</span></button>
+                </div>
+                <div id="vibe-feed-box" class="w-full bg-zinc-950 border border-zinc-800 p-4 rounded-2xl min-h-[140px] flex flex-col items-center justify-center relative transition-all duration-300">
+                    <div id="vibe-photo-frame" class="w-full h-32 rounded-xl overflow-hidden mb-2 hidden border border-zinc-800 bg-black">
+                        <!-- Standard fallback onerror to prevent broken images icon showing up ever -->
+                        <img id="vibe-img" src="" onerror="handleImageLoadError(this)" alt="Virat Celebration" class="w-full h-full object-cover object-top scale-105">
+                    </div>
+                    <p id="vibe-quote" class="sports-header text-xs text-yellow-500 text-center font-bold tracking-wider">CHOOSE YOUR ENERGY... 🔥</p>
+                </div>
+            </div>
+
+            <div class="glass-panel p-6 rounded-[35px] flex flex-col justify-between">
+                <div>
+                    <h3 class="header-font text-sm md:text-base text-yellow-500 font-black tracking-widest uppercase">CHINNASWAMY LIVE CHAT</h3>
+                </div>
+                <div class="my-4 max-h-[190px] overflow-y-auto custom-scroll flex flex-col gap-3 pr-2" id="stadium-chat-box"></div>
+                <div class="flex gap-2">
+                    <input type="text" id="fan-input" placeholder="Say 'Ee Sala Cup Namde'..." class="flex-grow bg-zinc-950 border border-zinc-800 text-xs px-4 py-2.5 rounded-xl focus:outline-none focus:border-red-500 text-gray-200">
+                    <button onclick="sendFanMessage()" class="bg-red-600 hover:bg-red-700 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider">Send</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 🏆 PAGE 2: THE VIRAT KOHLI MEGA HARD CORE QUIZ & DYNAMIC CERTIFICATE -->
+    <!-- ========================================================================= -->
+    <div id="view-quiz" class="w-full max-w-3xl hidden flex flex-col gap-6">
+        
+        <!-- Quiz Main Screen panel -->
+        <div class="glass-panel p-6 md:p-8 rounded-[35px] flex flex-col gap-6 no-print">
+            <div class="text-center border-b border-zinc-900 pb-4">
+                <h2 class="header-font text-xl md:text-2xl text-yellow-500 font-black tracking-widest uppercase text-glow-gold">THE ULTRA-HARD LOYALTY ARENA</h2>
+                <p class="text-xs text-zinc-400 mt-1">15 Complex Cricket Questions! Complete to unlock custom Certified Badge. 🛡️</p>
+            </div>
+
+            <!-- Quiz Intro Box -->
+            <div id="quiz-entry-gate" class="flex flex-col items-center gap-6 py-6">
+                <span class="text-6xl animate-bounce">👑</span>
+                <p class="text-sm text-center text-zinc-300 px-4 leading-relaxed">
+                    Nije-ke asol Kohli expert bhabis? Tahole dynamic statistics ar toughest career moments bhora ei extreme test qualify kor! 
+                </p>
+                <div class="text-[10px] text-red-500 font-bold uppercase tracking-widest bg-red-950/20 border border-red-500/20 px-4 py-2 rounded-full">
+                    Designed and programmed by: Sohom Giri
+                </div>
+                <button onclick="triggerQuizStart()" class="header-font px-8 py-4 bg-gradient-to-r from-red-600 to-red-800 border-2 border-yellow-500 text-white rounded-full font-bold text-sm tracking-widest hover:scale-105 active:scale-95 transition-all w-full">
+                    BEGIN ULTRA-HARD TEST 🚀
+                </button>
+            </div>
+
+            <!-- Quiz Ongoing Screen -->
+            <div id="quiz-question-screen" class="hidden flex flex-col gap-5">
+                <div class="flex justify-between items-center text-[10px] text-zinc-500 font-bold uppercase tracking-widest">
+                    <span>Loyalty verification index</span>
+                    <span>Question <span id="quiz-q-num" class="text-red-500">1</span> of 15</span>
+                </div>
+                
+                <h3 id="quiz-q-title" class="font-bold text-sm md:text-base text-yellow-400 leading-relaxed">Loading Question...</h3>
+                
+                <div class="flex flex-col gap-3" id="quiz-options-container">
+                    <!-- Choices buttons -->
+                </div>
+            </div>
+
+            <!-- ================= DYNAMIC METALLIC CERTIFICATE ZONE ================= -->
+            <div id="quiz-result-sheet" class="hidden flex flex-col items-center gap-6 py-4">
+                
+                <!-- CERTIFICATE WRAPPER BOX -->
+                <div id="print-area-wrapper" class="w-full max-w-2xl bg-[#09090d] border-2 border-yellow-500/50 rounded-3xl p-6 md:p-8 relative overflow-hidden shadow-[0_0_40px_rgba(234,179,8,0.15)]">
+                    
+                    <div class="absolute inset-2 border border-yellow-500/20 pointer-events-none rounded-2xl"></div>
+
+                    <!-- Certificate Header -->
+                    <div class="text-center flex flex-col items-center border-b border-zinc-900 pb-4 relative z-10">
+                        <span class="text-3xl">🏏</span>
+                        <h3 class="header-font text-sm md:text-base text-yellow-500 font-black mt-2 tracking-[0.2em] text-glow-gold">LOYALTY CREDENTIALS CERTIFICATE</h3>
+                        <p class="text-[8px] text-zinc-500 uppercase tracking-widest font-bold mt-1">THE KOHLI CODE OFFICIAL FAN CERTIFICATION</p>
+                    </div>
+
+                    <!-- Certificate Body -->
+                    <div class="my-6 text-center relative z-10">
+                        <p class="text-[10px] text-zinc-500 uppercase tracking-wider font-semibold">PRESENTED TO THE ULTIMATE WARRIOR</p>
+                        <h4 class="serif-italics text-2xl md:text-3xl text-white font-extrabold my-2 tracking-wide text-glow-gold" id="user-cert-name">Virat's Ultimate Warrior</h4>
+                        <p class="text-xs text-zinc-400 px-4 leading-relaxed mt-2">
+                            This document officially verifies that the candidate has successfully completed the extreme 15-stage career knowledge test with high precision in statistical data.
+                        </p>
+                    </div>
+
+                    <!-- Score board & Grade Display -->
+                    <div class="grid grid-cols-2 gap-4 border-t border-b border-zinc-900 py-4 my-6 bg-zinc-950 relative z-10">
+                        <div class="border-r border-zinc-800 text-center">
+                            <span class="text-[8px] text-zinc-500 uppercase tracking-widest block font-extrabold">Final Scorecard</span>
+                            <span class="impact-font text-3xl md:text-4xl text-yellow-500 leading-none" id="cert-score-fraction">12 / 15</span>
+                        </div>
+                        <div class="text-center flex flex-col justify-center items-center">
+                            <span class="text-[8px] text-zinc-500 uppercase tracking-widest block font-extrabold">Aura Verification Status</span>
+                            <span class="sports-header text-[10px] text-red-500 font-black tracking-wider uppercase mt-1" id="cert-grade-badge">ACTIVE ROYALIST</span>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Custom Bantering Message Block -->
+                    <div class="bg-zinc-900/40 border border-dashed border-zinc-800 p-4 rounded-xl text-center mb-6 relative z-10">
+                        <span class="text-[8px] text-red-500 uppercase tracking-widest block font-black mb-1">Assessed Feedback Message</span>
+                        <p class="text-xs text-zinc-300 font-semibold leading-relaxed italic" id="cert-banter-text">
+                            Feedback loading...
+                        </p>
+                    </div>
+
+                    <!-- Certificate Footer Signatures -->
+                    <div class="flex justify-between items-end mt-4 relative z-10">
+                        <div class="text-left">
+                            <span class="text-[7px] text-zinc-500 uppercase tracking-wider block">Credential ID:</span>
+                            <span class="font-mono text-[9px] text-yellow-500" id="cert-serial-num">VK-973-2016-XXXX</span>
+                        </div>
+                        <div class="text-right flex flex-col items-center">
+                            <span class="signature-font text-2xl text-yellow-500/80 leading-none">Sohom Giri</span>
+                            <span class="h-[1px] w-20 bg-zinc-800 my-1"></span>
+                            <span class="text-[7px] text-zinc-500 uppercase tracking-wider block font-bold">Lead Auditor & Architect</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 📥 PRINT / SAVE / EXPORT ACTION BUTTON -->
+                <button onclick="printCertificate()" class="no-print header-font px-8 py-3.5 bg-gradient-to-r from-yellow-500 to-amber-600 text-black rounded-full font-black text-xs tracking-wider shadow-lg hover:scale-105 active:scale-95 transition-all">
+                    SAVE / PRINT CERTIFICATE 📥
+                </button>
+
+                <!-- Downward Arrow prompt for scrolling Answer Key -->
+                <div class="no-print animate-bounce flex flex-col items-center mt-2">
+                    <span class="text-xs text-zinc-500 font-black tracking-widest uppercase">Scroll Down for Answer Key</span>
+                    <span class="text-lg">▼</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= ANSWER SHEET (SCROLLABLE DOWNSIDE KEY) ================= -->
+        <div id="quiz-answer-sheet-panel" class="hidden glass-panel p-6 md:p-8 rounded-[35px] flex flex-col gap-6 no-print">
+            <div class="border-b border-zinc-900 pb-3">
+                <h3 class="header-font text-base text-yellow-500 tracking-widest uppercase">TACTICAL ANSWER KEYS</h3>
+                <p class="text-[10px] text-zinc-500 uppercase font-bold mt-0.5">Explore rationales of your questions</p>
+            </div>
+
+            <div class="flex flex-col gap-4 custom-scroll overflow-y-auto max-h-[600px] pr-2" id="answer-sheet-rows">
+                <!-- Answer key rows dynamically injected here -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 🎮 PAGE 3: THE KING'S GAMING ZONE (5 GAMES HUB) -->
+    <!-- ========================================================================= -->
+    <div id="view-games" class="w-full max-w-5xl hidden flex flex-col md:flex-row gap-6 no-print">
+        
+        <!-- Game Selection Drawer -->
+        <div class="w-full md:w-1/3 glass-panel p-5 rounded-[30px] flex flex-col gap-4 self-start">
+            <h3 class="header-font text-xs text-red-500 font-black tracking-widest uppercase">VK GAMING HUB</h3>
+            <p class="text-[9px] text-zinc-500 uppercase font-bold -mt-2">Choose an interactive mini-game</p>
+
+            <div class="flex flex-col gap-2">
+                <button onclick="openMiniGame('drive')" id="g-drive" class="w-full py-3 px-4 rounded-2xl bg-red-600 text-white font-bold text-xs text-left flex items-center gap-3 transition-all"><span class="text-lg">🏏</span>Cover Drive Precision</button>
+                <button onclick="openMiniGame('tap')" id="g-tap" class="w-full py-3 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-400 font-bold text-xs text-left flex items-center gap-3 transition-all"><span class="text-lg">🦁</span>Aggression Tapper</button>
+                <button onclick="openMiniGame('silence')" id="g-silence" class="w-full py-3 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-400 font-bold text-xs text-left flex items-center gap-3 transition-all"><span class="text-lg">🤫</span>Haters Silence Tap</button>
+                <button onclick="openMiniGame('run')" id="g-run" class="w-full py-3 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-400 font-bold text-xs text-left flex items-center gap-3 transition-all"><span class="text-lg">🏃‍♂️</span>Running coordinate</button>
+                <button onclick="openMiniGame('gap')" id="g-gap" class="w-full py-3 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-400 font-bold text-xs text-left flex items-center gap-3 transition-all"><span class="text-lg">🎯</span>Spot The Gap</button>
+            </div>
+        </div>
+
+        <!-- Active Game Console Window -->
+        <div class="w-full md:w-2/3 glass-panel p-6 rounded-[30px] flex flex-col gap-5 relative overflow-hidden">
+            <div class="flex justify-between items-center border-b border-zinc-900 pb-3 z-10 relative">
+                <div>
+                    <h3 class="header-font text-sm text-yellow-500 font-bold uppercase" id="active-game-title">COVER DRIVE PRECISION</h3>
+                    <p class="text-[9px] text-zinc-500 uppercase font-bold" id="active-game-instruction">Tap at the exact moment ball hits center circle!</p>
+                </div>
+                <div class="bg-zinc-950 px-3 py-1.5 rounded-xl border border-zinc-800 text-right">
+                    <span class="text-[8px] text-zinc-500 uppercase tracking-widest block">Game Score</span>
+                    <span class="impact-font text-xl text-white tracking-widest leading-none" id="mini-game-score">0</span>
+                </div>
+            </div>
+
+            <!-- GAME CANVAS PLAYING SCREEN -->
+            <div class="w-full h-80 relative flex items-center justify-center overflow-hidden rounded-2xl bg-slate-950/60 border border-zinc-900/80">
+                <div id="canvas-game-drive" class="w-full h-full relative hidden">
+                    <div class="absolute w-12 h-12 rounded-full border-4 border-dashed border-red-500 flex items-center justify-center animate-ping" style="top:50%; left:50%; transform:translate(-50%, -50%); opacity:0.3;"></div>
+                    <div class="absolute w-16 h-16 rounded-full border-4 border-yellow-500 flex items-center justify-center" style="top:50%; left:50%; transform:translate(-50%, -50%);">
+                        <span class="text-[9px] text-yellow-400 font-bold uppercase tracking-widest">Hit Circle</span>
+                    </div>
+                    <div id="drive-ball" class="absolute w-8 h-8 rounded-full bg-red-600 border-2 border-white flex items-center justify-center cursor-pointer transform transition-transform" style="top: 50%; left: 0px; transform:translateY(-50%);">
+                        <span class="text-[8px] text-white">⚾</span>
+                    </div>
+                </div>
+
+                <div id="canvas-game-tap" class="w-full h-full relative hidden">
+                    <div id="tap-bubble-zone" class="absolute inset-0"></div>
+                </div>
+
+                <div id="canvas-game-silence" class="w-full h-full relative hidden">
+                    <div class="absolute inset-x-4 h-2 bg-zinc-800 rounded-full" style="top:50%; transform:translateY(-50%);"></div>
+                    <div id="silence-marker" class="absolute w-6 h-6 rounded-full bg-red-600 border-2 border-white" style="top:50%; left:20px; transform:translate(-50%, -50%);"></div>
+                    <div class="absolute w-10 h-8 bg-yellow-500/20 border-x-2 border-yellow-500" style="top:50%; left:50%; transform:translate(-50%, -50%);"></div>
+                    <p class="absolute bottom-4 inset-x-0 text-center text-[10px] text-zinc-500 font-bold uppercase">Press hit button when red dot enters yellow safety zone!</p>
+                </div>
+
+                <div id="canvas-game-run" class="w-full h-full relative hidden flex flex-col justify-around items-center p-4">
+                    <div class="flex justify-between w-full text-xs text-zinc-400 px-6">
+                        <span>Striker End</span>
+                        <span>Non-Striker End</span>
+                    </div>
+                    <div class="w-full h-4 bg-zinc-900 border border-zinc-800 rounded-full relative">
+                        <div id="runner-marker" class="absolute h-4 w-4 rounded-full bg-yellow-500" style="left:0%;"></div>
+                    </div>
+                    <p class="text-[9px] text-zinc-500 font-bold uppercase">Tap RUN at extreme ends without getting run out!</p>
+                </div>
+
+                <div id="canvas-game-gap" class="w-full h-full relative hidden flex justify-center items-center">
+                    <div id="gap-ball" class="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center cursor-pointer border-2 border-white shadow-lg relative">
+                        <span class="text-xl">⚾</span>
+                    </div>
+                    <div id="fielder-left" class="absolute w-12 h-12 rounded-full bg-blue-500/20 border border-blue-500 flex items-center justify-center text-xs text-blue-400" style="left:20px; top:40px;">🛡️ Fielder</div>
+                    <div id="fielder-right" class="absolute w-12 h-12 rounded-full bg-blue-500/20 border border-blue-500 flex items-center justify-center text-xs text-blue-400" style="right:20px; bottom:40px;">🛡️ Fielder</div>
+                </div>
+            </div>
+
+            <div class="flex gap-4">
+                <button onclick="startGameInstance()" class="flex-1 py-3 bg-gradient-to-r from-red-600 to-red-800 text-white rounded-xl font-bold text-xs uppercase tracking-widest shadow-md hover:scale-102 transition-all">Start Game 🚀</button>
+                <button onclick="triggerHitAction()" class="flex-grow py-3 bg-gradient-to-r from-yellow-500 to-amber-600 text-black rounded-xl font-black text-xs uppercase tracking-widest shadow-md hover:scale-102 transition-all">HIT SHOT 🏏</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER SIGNATURE & PRIMARY CREDITS TO SOHOM GIRI -->
+    <footer class="mt-12 text-center z-10 border-t border-zinc-900 pt-6 w-full max-w-5xl no-print">
+        <p class="text-xs text-zinc-600 font-bold tracking-widest uppercase">The Ultimate GOAT Portal created by</p>
+        <p class="header-font text-xl md:text-2xl text-yellow-500 font-black mt-1 neon-gold">SOHOM GIRI 👑</p>
+        <span class="text-[9px] text-zinc-500 tracking-[0.2em] font-extrabold uppercase block mt-1">Lead Architect & Senior Developer Portfolio</span>
+    </footer>
+
+    <!-- ========================================================================= -->
+    <!-- 🌸 SOHOM ER CONFIG SECTION - EXCLUSIVELY AT THE END OF SCRIPT 🌸 -->
+    <!-- ========================================================================= -->
+    <script>
+        // Highly dynamic direct fallback assets that NEVER expire or block
+        const KOHLI_CONFIG = {
+            // High speed reliable public domain music
+            rcbAnthemUrl: "https://files.catbox.moe/34qv5r.mp3",
+
+            // Direct high-resolution stable CDN pictures
+            stadiumBackdropUrl: "https://ibb.co/4wkfwPNF/photo.%20jpg",
+
+            // Unsplash dynamic sports imagery with perfect resolutions (Roar, Silence, Badge, Flying kiss references)
+            celebrationPhotos: {
+                roar: "https://ibb.co/9mDTBqHM/photo.%20jpg", 
+                silent: "https://ibb.co/ZpJHDz9P/photo.%20jpg", 
+                crest: "https://ibb.co/x81dVmcV/photo.%20jpg", 
+                kiss: "https://ibb.co/387NhpB/photo.%20jpg"
+            }
+        };
+
+        // Fallback error renderer for image safety
+        function handleImageLoadError(imgElement) {
+            imgElement.style.display = 'none';
+            const frame = document.getElementById('vibe-photo-frame');
+            const quote = document.getElementById('vibe-quote');
+            if(frame) frame.classList.add('hidden');
+            if(quote) {
+                quote.innerHTML = "⚡ [Image loaded offline] <br> But King's Energy is fully Active! 🔥";
+            }
+        }
+
+        // Apply Config variables directly to standard DOM
+        document.getElementById('rcbAnthem').src = KOHLI_CONFIG.rcbAnthemUrl;
+        document.getElementById('stadium-backdrop').src = KOHLI_CONFIG.stadiumBackdropUrl;
+
+        // WEB AUDIO API STADIUM SOUND WAVE GENERATOR
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) audioCtx = new AudioContext();
+        }
+
+        function playWaveSound(type) {
+            try {
+                initAudio();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                const filter = audioCtx.createBiquadFilter();
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                filter.type = 'lowpass';
+
+                if (type === 'click') {
+                    osc.frequency.setValueAtTime(650, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+                }
+                else if (type === 'roar') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(90, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(350, audioCtx.currentTime + 0.2);
+                    osc.frequency.exponentialRampToValueAtTime(70, audioCtx.currentTime + 0.7);
+                    filter.frequency.setValueAtTime(400, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.6, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.7);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.7);
+                }
+                else if (type === 'success') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(850, audioCtx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.2);
+                }
+                else if (type === 'fail') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(280, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(90, audioCtx.currentTime + 0.25);
+                    gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+                }
+            } catch(e){}
+        }
+
+        const themeMusic = document.getElementById('rcbAnthem');
+        const visualizerBox = document.getElementById('visualizer-box');
+        const anthemBtnText = document.getElementById('anthem-btn-text');
+        let rcbMusicActive = false;
+
+        function toggleRCBTheme() {
+            playWaveSound('click');
+            if (rcbMusicActive) {
+                themeMusic.pause();
+                visualizerBox.classList.remove('playing');
+                anthemBtnText.innerText = "Anthem: OFF";
+                anthemBtnText.className = "text-[10px] font-black uppercase tracking-wider text-red-500";
+                rcbMusicActive = false;
+            } else {
+                themeMusic.play().catch(() => {});
+                visualizerBox.classList.add('playing');
+                anthemBtnText.innerText = "Anthem: ON 🔥";
+                anthemBtnText.className = "text-[10px] font-black uppercase tracking-wider text-yellow-500 text-glow-gold";
+                rcbMusicActive = true;
+            }
+        }
+
+        function switchPage(pageId) {
+            playWaveSound('click');
+            ['home', 'quiz', 'games'].forEach(p => {
+                document.getElementById('view-' + p).classList.add('hidden');
+                document.getElementById('page-' + p).className = "px-5 py-2 text-xs font-black uppercase tracking-wider rounded-xl transition-all text-zinc-400 hover:text-white";
+            });
+
+            document.getElementById('view-' + pageId).classList.remove('hidden');
+            document.getElementById('page-' + pageId).className = "px-5 py-2 text-xs font-black uppercase tracking-wider rounded-xl transition-all active-tab-glow text-white";
+
+            const subtitle = document.getElementById('header-subtitle');
+            if (pageId === 'quiz') {
+                subtitle.innerText = "🏆 THE TOUGHEST 15-STAGE LOYALTY EXAMINATION";
+            } else if (pageId === 'games') {
+                subtitle.innerText = "🎮 THE DYNAMIC VIRAT RETRO ARCADE CENTER";
+                openMiniGame('drive'); 
+            } else {
+                subtitle.innerText = "\"True passion is the fuel that breaks all boundaries.\"";
+            }
+        }
+
+        const statsData = {
+            ipl: [
+                { label: "Matches Played", value: "281*", color: "text-zinc-300" },
+                { label: "Total Runs Scored", value: "9,203*", color: "text-yellow-500 neon-gold" },
+                { label: "Batting Average", value: "40.11", color: "text-red-500" },
+                { label: "Highest Score", value: "113*", color: "text-zinc-300" },
+                { label: "IPL Centuries (100s)", value: "9", color: "text-yellow-500" },
+                { label: "IPL Fifties (50s)", value: "67*", color: "text-zinc-300" },
+                { label: "Total Fours (4s)", value: "800+", color: "text-red-500" },
+                { label: "Total Sixes (6s)", value: "312*", color: "text-yellow-500" },
+                { label: "Strike Rate (S/R)", value: "132.92", color: "text-zinc-300" },
+                { label: "Orange Caps", value: "2", color: "text-yellow-500 text-glow-gold" }
+            ],
+            odi: [
+                { label: "Matches Played", value: "311", color: "text-zinc-300" },
+                { label: "Total Runs Scored", value: "14,797", color: "text-yellow-500 neon-gold" },
+                { label: "Batting Average", value: "58.72", color: "text-red-500" },
+                { label: "Highest Score", value: "183", color: "text-zinc-300" },
+                { label: "ODI Centuries (100s)", value: "54*", color: "text-yellow-500 text-glow-gold" },
+                { label: "ODI Fifties (50s)", value: "77", color: "text-zinc-300" },
+                { label: "Total Fours (4s)", value: "1,376", color: "text-red-500" },
+                { label: "Total Sixes (6s)", value: "168", color: "text-yellow-500" },
+                { label: "Strike Rate (S/R)", value: "93.84", color: "text-zinc-300" },
+                { label: "World Cup 100s", value: "5", color: "text-yellow-500" }
+            ],
+            test: [
+                { label: "Matches Played", value: "123", color: "text-zinc-300" },
+                { label: "Total Runs Scored", value: "9,230*", color: "text-yellow-500 neon-gold" },
+                { label: "Batting Average", value: "46.85", color: "text-red-500" },
+                { label: "Highest Score", value: "254*", color: "text-zinc-300" },
+                { label: "Double Hundreds (200s)", value: "7", color: "text-yellow-500 text-glow-gold" },
+                { label: "Test Centuries (100s)", value: "30", color: "text-zinc-300" },
+                { label: "Test Fifties (50s)", value: "31*", color: "text-red-500" },
+                { label: "Total Fours (4s)", value: "1,027+", color: "text-yellow-500" },
+                { label: "Total Matches as Captain", value: "68", color: "text-zinc-300" },
+                { label: "Wins as Captain", value: "40", color: "text-yellow-500" }
+            ],
+            t20: [
+                { label: "Matches Played", value: "125", color: "text-zinc-300" },
+                { label: "Total Runs Scored", value: "4,188", color: "text-yellow-500 neon-gold" },
+                { label: "Batting Average", value: "48.69", color: "text-red-500" },
+                { label: "Highest Score", value: "122*", color: "text-zinc-300" },
+                { label: "T20I Centuries (100s)", value: "1", color: "text-yellow-500" },
+                { label: "T20I Fifties (50s)", value: "38", color: "text-zinc-300" },
+                { label: "Total Fours (4s)", value: "360+", color: "text-red-500" },
+                { label: "Total Sixes (6s)", value: "117", color: "text-yellow-500" },
+                { label: "Strike Rate (S/R)", value: "137.04", color: "text-zinc-300" },
+                { label: "World Cup Rings", value: "1 (2024)", color: "text-yellow-500 text-glow-gold" }
+            ]
+        };
+
+        const centuriesRoad = [
+            { year: "2012 ADELAIDE", title: "Adelaide Oval Test (116 Runs) 🏏", desc: "Virat's first legendary test century in Australia, announcing himself on the toughest stage.", primaryStat: "1st Test 100", secondaryStat: "116 Runs", backdrop: "https://images.unsplash.com/photo-1540747737956-378724044453?auto=format&fit=crop&q=80&w=1200" },
+            { year: "2016 IPL SEASON", title: "Chinnaswamy Stadium Rain Masterclass 🌧️", desc: "8 Stitches in hand, still scored 113 runs off 47 balls in a heavily rain-delayed match.", primaryStat: "113 (47)", secondaryStat: "973 Seasons Runs", backdrop: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&q=80&w=1200" },
+            { year: "2018 ENGLAND", title: "Edgbaston Resilience Test Century (149)", desc: "Shutting the English critics with an outstanding gritty test hundred in swinging conditions.", primaryStat: "149 Runs", secondaryStat: "Red-Ball Mastery", backdrop: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=1200" },
+            { year: "2023 WANKHEDE", title: "Historic 50th ODI Century 👑", desc: "Scoring the historic world-record 50th century right in front of Sachin Tendulkar in World Cup Semis.", primaryStat: "50th 100*", secondaryStat: "World Record", backdrop: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&q=80&w=1200" }
+        ];
+
+        const gloryData = {
+            wc: { title: "2011 ICC World Cup Medal 🥇", desc: "Virat scored a crucial 35 in the high-stakes final under pressure, lifting Sachin Tendulkar on his shoulders!" },
+            ct: { title: "2013 ICC Champions Trophy 🏆", desc: "Top scorer for India in the low scoring final match with 43 crucial runs in English conditions." },
+            t20wc: { title: "2024 ICC T20 World Cup Ring 💍", desc: "Scored an outstanding 76 in the final, winning Man of the Match and lifting the T20 World Cup trophy." },
+            orange: { title: "IPL Orange Cap Honors 🟠", desc: "Virat holds the record for winning two Orange caps, most legendary being the 2016 season scoring 973 Runs." },
+            dec: { title: "ICC Cricketer of the Decade 🐐", desc: "Crowned as the supreme Player of the Decade (2011-2020) by ICC." },
+            padma: { title: "National Civic & Sports Honors 🎖️", desc: "Awarded the prestigious Padma Shri and Major Dhyan Chand Khel Ratna." }
+        };
+
+        const aggressionQuotes = {
+            roar: "WHOOOAAHH! CHINNASWAMY STAND UP! 🦁😡",
+            silent: "🤫 Speak with the bat, not with the mouth!",
+            crest: "Ee Sala Cup Namde! For RCB and the badge! ❤️🛡️",
+            kiss: "Love you all! Flying kisses to the most loyal fans! 💋👑"
+        };
+
+        const initialChats = [
+            { user: "RCB_Boy18", text: "KING IS ACTIVE! Ee Sala Cup Namde guys! ❤️🏏" },
+            { user: "Cricket_Expert", text: "Still remember that Edgbaston 149 runs knock. Pure class." },
+            { user: "Virat_Aura_18", text: "That cover drive belongs to international museums! 👑👑" }
+        ];
+
+        function loadFormatStats(formatKey) {
+            const statsGrid = document.getElementById('stats-grid');
+            if (statsGrid) {
+                statsGrid.innerHTML = "";
+                statsData[formatKey].forEach(st => {
+                    statsGrid.innerHTML += `
+                        <div class="bg-zinc-950/60 border border-zinc-900 hover:border-red-600/30 p-4 rounded-2xl text-center hover:scale-[1.03] transition-all duration-300">
+                            <p class="text-[9px] text-zinc-500 font-extrabold uppercase tracking-wider">${st.label}</p>
+                            <p class="impact-font text-3xl md:text-5xl ${st.color} mt-2 leading-none">${st.value}</p>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        function renderTimeline() {
+            const container = document.getElementById('century-timeline-box');
+            if (container) {
+                container.innerHTML = "";
+                centuriesRoad.forEach((c, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = "button";
+                    btn.className = "bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-red-500/40 px-5 py-3 rounded-2xl flex-shrink-0 text-left w-48 hover:scale-105 active:scale-95 transition-all block cursor-pointer";
+                    btn.innerHTML = `
+                        <p class="text-[9px] text-red-500 font-black tracking-widest uppercase mb-1">${c.year}</p>
+                        <h4 class="font-bold text-xs text-white truncate">${c.title}</h4>
+                    `;
+                    btn.onclick = () => {
+                        playWaveSound('click');
+                        document.getElementById('stadium-backdrop').src = c.backdrop;
+                        document.getElementById('hero-milestone-title').innerText = c.title;
+                        document.getElementById('hero-milestone-desc').innerText = c.desc;
+                        document.getElementById('primary-hero-stat').innerText = c.primaryStat;
+                        document.getElementById('secondary-hero-stat').innerText = c.secondaryStat;
+                    };
+                    container.appendChild(btn);
+                });
+            }
+        }
+
+        function showGloryInfo(key) {
+            playWaveSound('click');
+            const box = document.getElementById('glory-explanation-box');
+            if (box) {
+                box.classList.remove('hidden');
+                document.getElementById('glory-explain-title').innerText = gloryData[key].title;
+                document.getElementById('glory-explain-desc').innerText = gloryData[key].desc;
+            }
+        }
+
+        function triggerCelebration(mode) {
+            playWaveSound('click');
+            const mainCard = document.getElementById('heroCard');
+            if (mainCard) {
+                mainCard.classList.remove('vibe-shake');
+                void mainCard.offsetWidth;
+                mainCard.classList.add('vibe-shake');
+            }
+
+            const photoFrame = document.getElementById('vibe-photo-frame');
+            const imgEl = document.getElementById('vibe-img');
+            const quoteEl = document.getElementById('vibe-quote');
+
+            if (photoFrame && imgEl) {
+                photoFrame.classList.remove('hidden');
+                imgEl.style.display = 'block'; // Make sure the image is visible
+                imgEl.src = KOHLI_CONFIG.celebrationPhotos[mode];
+            }
+            if (quoteEl) quoteEl.innerText = aggressionQuotes[mode];
+        }
+
+        function renderChats() {
+            const box = document.getElementById('stadium-chat-box');
+            if (box) {
+                box.innerHTML = "";
+                initialChats.forEach(chat => {
+                    box.innerHTML += `
+                        <div class="bg-zinc-950/80 border border-zinc-900 rounded-xl p-3 text-xs flex flex-col gap-1">
+                            <span class="text-[9px] text-red-500 font-black tracking-widest uppercase">@${chat.user}</span>
+                            <p class="text-zinc-300">${chat.text}</p>
+                        </div>
+                    `;
+                });
+                box.scrollTop = box.scrollHeight;
+            }
+        }
+
+        function sendFanMessage() {
+            const input = document.getElementById('fan-input');
+            const text = input ? input.value.trim() : "";
+            if (!text) return;
+            playWaveSound('click');
+            initialChats.push({ user: "Guest_RCBian", text: text });
+            if (input) input.value = "";
+            renderChats();
+        }
+
+        // =========================================================================
+        // 🏆 QUIZ ENGINE (15 QUESTIONS)
+        // =========================================================================
+        let currentQuizIdx = 0;
+        let userQuizScore = 0;
+        let userSelectedAnswers = []; 
+
+        const quizRepo = [
+            {
+                q: "Who was Virat Kohli's first international wicket in T20I cricket?",
+                options: ["Kevin Pietersen", "Alastair Cook", "Jonny Bairstow", "Craig Kieswetter"],
+                correct: 0,
+                rationale: "Virat got Pietersen stumped off a wide delivery down the leg side, meaning he took his first wicket before bowling a legal T20I ball!"
+            },
+            {
+                q: "Against which opponent did Virat Kohli make his Test debut in 2011?",
+                options: ["West Indies", "Australia", "England", "Sri Lanka"],
+                correct: 0,
+                rationale: "Virat debuted at Kingston, Jamaica against West Indies in June 2011, scoring only 4 and 15 in his first match."
+            },
+            {
+                q: "Virat Kohli scored his highest individual Test score of 254* in 2019 against which nation?",
+                options: ["South Africa", "Sri Lanka", "New Zealand", "Bangladesh"],
+                correct: 0,
+                rationale: "His brilliant 254* came against South Africa in Pune in October 2019, which was his 7th double hundred."
+            },
+            {
+                q: "Which bowler did Virat hit for consecutive sixes in his legendary MCG 82* knock against Pakistan (T20 WC 2022)?",
+                options: ["Haris Rauf", "Shaheen Afridi", "Naseem Shah", "Shadab Khan"],
+                correct: 0,
+                rationale: "Virat smashed Haris Rauf for a straight down-the-ground backfoot six, followed by a fine-leg flick six in the 19th over."
+            },
+            {
+                q: "Under whose captaincy did Virat Kohli make his international ODI debut in 2008?",
+                options: ["MS Dhoni", "Anil Kumble", "Rahul Dravid", "Virender Sehwag"],
+                correct: 0,
+                rationale: "Virat debuted against Sri Lanka in Dambulla in August 2008 under MS Dhoni's captaincy, opening the batting."
+            },
+            {
+                q: "Against which IPL team did Virat Kohli score his first-ever T20 / IPL century in 2016?",
+                options: ["Gujarat Lions", "Rising Pune Supergiant", "Kings XI Punjab", "Mumbai Indians"],
+                correct: 0,
+                rationale: "His maiden century (100* off 63 balls) was against Gujarat Lions at Rajkot, although RCB lost that match."
+            },
+            {
+                q: "Who was the Prime Minister of India when Virat Kohli was awarded the prestigious Padma Shri in 2017?",
+                options: ["Narendra Modi", "Manmohan Singh", "Pranab Mukherjee", "Ram Nath Kovind"],
+                correct: 0,
+                rationale: "Virat received the award from President Pranab Mukherjee, while Narendra Modi was the serving Prime Minister of India."
+            },
+            {
+                q: "At which specific stadium did Virat Kohli score his maiden double century (200) in Test cricket?",
+                options: ["Sir Vivian Richards Stadium (Antigua)", "Adelaide Oval (Adelaide)", "M. Chinnaswamy Stadium (Bengaluru)", "Feroz Shah Kotla (Delhi)"],
+                correct: 0,
+                rationale: "Virat registered his first test double ton (200 runs) at Antigua in 2016, leading India to a massive victory."
+            },
+            {
+                q: "Virat became the fastest cricketer to cross 10,000 ODI runs. How many innings did he take?",
+                options: ["205 Innings", "215 Innings", "225 Innings", "250 Innings"],
+                correct: 0,
+                rationale: "He reached the 10k milestone in just 205 innings, shattering Sachin Tendulkar's previous record of 259 innings."
+            },
+            {
+                q: "Against which country did Virat Kohli register his first-ever International century in 2009?",
+                options: ["Sri Lanka", "Bangladesh", "West Indies", "Australia"],
+                correct: 0,
+                rationale: "He scored 107 runs against Sri Lanka at Eden Gardens, Kolkata in December 2009, chasing alongside Gautam Gambhir."
+            },
+            {
+                q: "How many centuries did Virat Kohli score during his legendary 973-run IPL 2016 campaign?",
+                options: ["3 Centuries", "4 Centuries", "5 Centuries", "6 Centuries"],
+                correct: 1,
+                rationale: "He smashed a record-breaking 4 centuries (VS Gujarat Lions twice, Rising Pune Supergiant, and Kings XI Punjab) in 2016."
+            },
+            {
+                q: "Who was batting at the other end when Virat Kohli reached his historic 50th ODI century at Wankhede in 2023?",
+                options: ["Shreyas Iyer", "KL Rahul", "Shubman Gill", "Rohit Sharma"],
+                correct: 0,
+                rationale: "Shreyas Iyer was his partner at the non-striker's end, and Iyer also went on to score a brilliant century in that semifinal."
+            },
+            {
+                q: "How many times has Virat Kohli won the 'Player of the Tournament' award in ICC T20 World Cups?",
+                options: ["1 Time", "2 Times", "3 Times", "None"],
+                correct: 1,
+                rationale: "He won it in back-to-back editions in 2014 and 2016 for his extraterrestrial run-scoring averages."
+            },
+            {
+                q: "Why does Virat Kohli wear Jersey Number 18 since his Under-19 championship days?",
+                options: ["Father's passing date memory", "His birth date", "Astrological luck", "Randomly assigned"],
+                correct: 0,
+                rationale: "His father, Prem Kohli, passed away on 18th December 2006. Virat wears 18 as an emotional tribute to him."
+            },
+            {
+                q: "Who was the bowler when Virat Kohli completed his 50th ODI Century at Wankhede in 2023?",
+                options: ["Lockie Ferguson", "Trent Boult", "Tim Southee", "Mitchell Santner"],
+                correct: 0,
+                rationale: "He completed a double run off Lockie Ferguson's delivery in the 42nd over of the innings."
+            }
+        ];
+
+        function triggerQuizStart() {
+            playWaveSound('click');
+            currentQuizIdx = 0;
+            userQuizScore = 0;
+            userSelectedAnswers = [];
+            document.getElementById('quiz-entry-gate').classList.add('hidden');
+            document.getElementById('quiz-result-sheet').classList.add('hidden');
+            document.getElementById('quiz-answer-sheet-panel').classList.add('hidden');
+            document.getElementById('quiz-question-screen').classList.remove('hidden');
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            const target = quizRepo[currentQuizIdx];
+            document.getElementById('quiz-q-num').innerText = currentQuizIdx + 1;
+            document.getElementById('quiz-q-title').innerText = target.q;
+
+            const box = document.getElementById('quiz-options-container');
+            box.innerHTML = "";
+            target.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full py-3.5 px-4 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-left rounded-2xl text-xs md:text-sm font-bold text-gray-200 transition-all active:scale-95";
+                btn.innerText = opt;
+                btn.onclick = () => submitQuizAnswer(idx);
+                box.appendChild(btn);
+            });
+        }
+
+        function submitQuizAnswer(selectedIdx) {
+            const target = quizRepo[currentQuizIdx];
+            userSelectedAnswers.push(selectedIdx);
+
+            if (selectedIdx === target.correct) {
+                userQuizScore++;
+                playWaveSound('success');
+            } else {
+                playWaveSound('fail');
+            }
+
+            currentQuizIdx++;
+            if (currentQuizIdx < quizRepo.length) {
+                loadQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-question-screen').classList.add('hidden');
+            document.getElementById('quiz-result-sheet').classList.remove('hidden');
+            document.getElementById('quiz-answer-sheet-panel').classList.remove('hidden');
+
+            const randomSerial = "VK-" + Math.floor(Math.random() * 900 + 100) + "-REG-" + Math.floor(Math.random() * 900000 + 100000);
+            document.getElementById('cert-serial-num').innerText = randomSerial;
+            document.getElementById('cert-score-fraction').innerText = userQuizScore + " / 15";
+
+            const gradeBadge = document.getElementById('cert-grade-badge');
+            const banterText = document.getElementById('cert-banter-text');
+
+            if (userQuizScore === 15) {
+                gradeBadge.innerText = "THE ABSOLUTE GOAT 🐐";
+                gradeBadge.className = "sports-header text-sm text-yellow-500 font-black tracking-wider uppercase mt-1 neon-gold";
+                banterText.innerText = "OMGG! TUI TOH ASOL GOAT! Perfect 15/15 score! Virat Kohli nijey tor knowledge dekhe shock hoye jabe! Proud moment for Sohom Giri's elite club! Outstanding work champion! 👑🛡️";
+            } 
+            else if (userQuizScore >= 8) {
+                gradeBadge.innerText = "DIE HARD COVERS DRIVE FAN";
+                gradeBadge.className = "sports-header text-xs text-yellow-500 font-bold tracking-wider uppercase mt-1";
+                banterText.innerText = "Shabash! Tui ekdom kachakachi pouche gachish. Tor cover drive strong, kintu spin bowling-e thora glitch kheye out hoye geli. 15-e " + userQuizScore + " pelis. Great effort, Sohom Giri appreciates your loyalty!";
+            } 
+            else {
+                gradeBadge.innerText = "PLASTIC FAN DETECTED 🤡";
+                gradeBadge.className = "sports-header text-xs text-red-500 font-black tracking-widest uppercase mt-1 animate-pulse";
+                banterText.innerText = "Ami expected tor theke arektu bhalo! Kohli-r knowledge ekhono weak ache. Ghore giye live matches dhyan se dekh, tui plastic fan! Sohom Giri suggests taking the test again. 💀";
+            }
+
+            renderAnswerSheet();
+        }
+
+        function renderAnswerSheet() {
+            const container = document.getElementById('answer-sheet-rows');
+            if (container) {
+                container.innerHTML = "";
+                quizRepo.forEach((q, idx) => {
+                    const userSelection = userSelectedAnswers[idx];
+                    const isCorrect = userSelection === q.correct;
+                    
+                    const row = document.createElement('div');
+                    row.className = `p-5 rounded-2xl border ${isCorrect ? 'border-green-500/20 bg-green-950/10' : 'border-red-500/20 bg-red-950/10'} flex flex-col gap-2`;
+                    
+                    row.innerHTML = `
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="font-bold text-xs md:text-sm text-white">Q${idx+1}: ${q.q}</h4>
+                            <span class="text-xs ${isCorrect ? 'text-green-500 font-bold' : 'text-red-500 font-bold'}">
+                                ${isCorrect ? '✓ Correct' : '✗ Incorrect'}
+                            </span>
+                        </div>
+                        <div class="text-xs text-zinc-400 mt-1">
+                            <p><span class="text-zinc-500 font-bold">Your Choice:</span> <span class="${isCorrect ? 'text-green-400' : 'text-red-400'}">${q.options[userSelection]}</span></p>
+                            <p><span class="text-zinc-500 font-bold">Correct Answer:</span> <span class="text-yellow-500 font-bold">${q.options[q.correct]}</span></p>
+                        </div>
+                        <p class="text-[11px] text-zinc-500 mt-2 border-t border-zinc-900 pt-2 italic">
+                            <span class="text-red-500 font-bold uppercase tracking-wider text-[9px] block">Cricket Rationale:</span>
+                            ${q.rationale}
+                        </p>
+                    `;
+                    container.appendChild(row);
+                });
+            }
+        }
+
+        function printCertificate() {
+            playWaveSound('success');
+            window.print();
+        }
+
+        // =========================================================================
+        // 🎮 MULTI-GAME ZONE IMPLEMENTATION
+        // =========================================================================
+        let activeGameType = "drive";
+        let gameActive = false;
+        let gameScore = 0;
+        let gameLoopRef = null;
+
+        let ballX = 0;
+        let ballDirection = 1;
+        let runnerX = 0;
+        let runnerDir = 1;
+
+        function openMiniGame(type) {
+            playWaveSound('click');
+            activeGameType = type;
+            gameActive = false;
+            gameScore = 0;
+            document.getElementById('mini-game-score').innerText = "0";
+
+            ['drive', 'tap', 'silence', 'run', 'gap'].forEach(g => {
+                document.getElementById('canvas-game-' + g).classList.add('hidden');
+                document.getElementById('g-' + g).className = "w-full py-3 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-400 font-bold text-xs text-left flex items-center gap-3 transition-all";
+            });
+
+            document.getElementById('canvas-game-' + type).classList.remove('hidden');
+            document.getElementById('g-' + type).className = "w-full py-3 px-4 rounded-2xl bg-red-600 text-white font-bold text-xs text-left flex items-center gap-3 transition-all";
+
+            const headers = {
+                drive: { title: "COVER DRIVE PRECISION", inst: "Tap HIT when ball reaches the yellow target zone!" },
+                tap: { title: "AGGRESSION TAPPER", inst: "Tap fast appearing aggression target bubbles!" },
+                silence: { title: "HATERS SILENCE TAP", inst: "Tap hit button when red dot enters yellow zone!" },
+                run: { title: "RUNNING COORDINATE", inst: "Tap run at extreme ends safely without getting run-out!" },
+                gap: { title: "SPOT THE GAP TARGET", inst: "Click the red ball when it's away from the blue fielders!" }
+            };
+
+            document.getElementById('active-game-title').innerText = headers[type].title;
+            document.getElementById('active-game-instruction').innerText = headers[type].inst;
+
+            if (gameLoopRef) {
+                cancelAnimationFrame(gameLoopRef);
+                clearInterval(gameLoopRef);
+            }
+        }
+
+        function startGameInstance() {
+            playWaveSound('success');
+            gameActive = true;
+            gameScore = 0;
+            document.getElementById('mini-game-score').innerText = "0";
+
+            if (activeGameType === 'drive') {
+                ballX = 0;
+                ballDirection = 3; 
+                function runDrive() {
+                    if (!gameActive) return;
+                    ballX += ballDirection;
+                    if (ballX > 100 || ballX < 0) ballDirection *= -1;
+                    const b = document.getElementById('drive-ball');
+                    if (b) b.style.left = ballX + "%";
+                    gameLoopRef = requestAnimationFrame(runDrive);
+                }
+                runDrive();
+            } 
+            else if (activeGameType === 'tap') {
+                const zone = document.getElementById('tap-bubble-zone');
+                if (zone) zone.innerHTML = "";
+                gameLoopRef = setInterval(() => {
+                    if (!gameActive) return;
+                    createAggressionBubble();
+                }, 800);
+            }
+            else if (activeGameType === 'silence') {
+                ballX = 0;
+                ballDirection = 2.5;
+                function runSilence() {
+                    if (!gameActive) return;
+                    ballX += ballDirection;
+                    if (ballX > 90 || ballX < 0) ballDirection *= -1;
+                    const marker = document.getElementById('silence-marker');
+                    if (marker) marker.style.left = ballX + "%";
+                    gameLoopRef = requestAnimationFrame(runSilence);
+                }
+                runSilence();
+            }
+            else if (activeGameType === 'run') {
+                runnerX = 0;
+                runnerDir = 1.2;
+                function runRunner() {
+                    if (!gameActive) return;
+                    runnerX += runnerDir;
+                    if (runnerX > 95 || runnerX < 0) runnerDir *= -1;
+                    const marker = document.getElementById('runner-marker');
+                    if (marker) marker.style.left = runnerX + "%";
+                    gameLoopRef = requestAnimationFrame(runRunner);
+                }
+                runRunner();
+            }
+            else if (activeGameType === 'gap') {
+                let angle = 0;
+                function moveFielders() {
+                    if (!gameActive) return;
+                    angle += 0.05;
+                    const fL = document.getElementById('fielder-left');
+                    const fR = document.getElementById('fielder-right');
+                    if (fL) fL.style.transform = `translateX(${Math.sin(angle) * 50}px)`;
+                    if (fR) fR.style.transform = `translateX(${Math.cos(angle) * 50}px)`;
+                    gameLoopRef = requestAnimationFrame(moveFielders);
+                }
+                moveFielders();
+            }
+        }
+
+        function triggerHitAction() {
+            if (!gameActive) return;
+
+            if (activeGameType === 'drive') {
+                if (ballX >= 40 && ballX <= 60) {
+                    gameScore += 4;
+                    playWaveSound('success');
+                } else {
+                    playWaveSound('fail');
+                }
+            } 
+            else if (activeGameType === 'silence') {
+                if (ballX >= 40 && ballX <= 60) {
+                    gameScore += 6;
+                    playWaveSound('success');
+                } else {
+                    playWaveSound('fail');
+                }
+            }
+            else if (activeGameType === 'run') {
+                if (runnerX <= 15 || runnerX >= 85) {
+                    gameScore += 2;
+                    playWaveSound('success');
+                } else {
+                    playWaveSound('fail');
+                }
+            }
+            else if (activeGameType === 'gap') {
+                const ball = document.getElementById('gap-ball');
+                const leftF = document.getElementById('fielder-left');
+                const rightF = document.getElementById('fielder-right');
+                
+                if (ball && leftF && rightF) {
+                    const bX = ball.offsetLeft;
+                    const lfX = leftF.offsetLeft;
+                    const rfX = rightF.offsetLeft;
+
+                    if (Math.abs(bX - lfX) > 100 && Math.abs(bX - rfX) > 100) {
+                        gameScore += 4;
+                        playWaveSound('success');
+                    } else {
+                        playWaveSound('fail');
+                    }
+                }
+            }
+
+            document.getElementById('mini-game-score').innerText = gameScore;
+        }
+
+        function createAggressionBubble() {
+            const zone = document.getElementById('tap-bubble-zone');
+            if (!zone) return;
+
+            const b = document.createElement('div');
+            b.className = "absolute w-12 h-12 rounded-full bg-red-600 border-2 border-yellow-500 flex items-center justify-center cursor-pointer text-xs font-bold text-white transition-all scale-100 hover:scale-110";
+            
+            const randomX = Math.random() * 80 + 5;
+            const randomY = Math.random() * 70 + 5;
+            b.style.left = randomX + "%";
+            b.style.top = randomY + "%";
+            b.innerText = "🔥";
+            
+            b.onclick = (e) => {
+                e.stopPropagation();
+                gameScore += 1;
+                playWaveSound('success');
+                document.getElementById('mini-game-score').innerText = gameScore;
+                b.remove();
+            };
+
+            zone.appendChild(b);
+            setTimeout(() => { b.remove(); }, 1000);
+        }
+
+        // Initializer
+        window.onload = () => {
+            loadFormatStats('ipl');
+            renderTimeline();
+            renderChats();
+        }
+    </script>
+</body>
+</html>
+
+```
